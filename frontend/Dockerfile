@@ -3,13 +3,20 @@ FROM node:18-alpine as build
 WORKDIR /app
 
 # Copy package files
-COPY package.json package-lock.json* ./
+COPY package.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm install --legacy-peer-deps
+
+# Copy configuration files
+COPY vite.config.js ./
+COPY tailwind.config.js ./
+COPY postcss.config.js ./
+COPY index.html ./
+COPY public ./public
 
 # Copy source code
-COPY . .
+COPY src ./src
 
 # Build the app
 RUN npm run build

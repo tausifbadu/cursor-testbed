@@ -119,6 +119,47 @@ npm run dev
 - **Backend**: FastAPI, SQLAlchemy, Pydantic, PostgreSQL
 - **DevOps**: Docker, Docker Compose
 
+## Test Data Seeding
+
+### Using Python Script
+
+Seed the database with test data using the provided script:
+
+```bash
+# Small dataset (10 customers, 30 days)
+python backend/scripts/seed_test_data.py --small
+
+# Medium dataset (50 customers, 60 days)
+python backend/scripts/seed_test_data.py --medium
+
+# Large dataset (200 customers, 90 days)
+python backend/scripts/seed_test_data.py --large
+
+# Custom dataset
+python backend/scripts/seed_test_data.py --customers 20 --days 60
+
+# Clear existing data and seed
+python backend/scripts/seed_test_data.py --customers 20 --days 60 --clear
+
+# Use predefined sample data
+python backend/scripts/seed_test_data.py --sample
+```
+
+### Using SQL Script
+
+Alternatively, load sample data directly from SQL:
+
+```bash
+# Connect to database and run
+psql -U postgres -d energy_db -f backend/scripts/load_test_data.sql
+```
+
+Or from within Docker:
+
+```bash
+docker exec -i energy_db psql -U postgres -d energy_db < backend/scripts/load_test_data.sql
+```
+
 ## License
 
 MIT
